@@ -23,5 +23,10 @@ class QuantTests(unittest.TestCase):
         merged = merge_benchmarks([row], [{"name":"model-q4", "summary":{"tokens_per_second_mean":20,"ttft_p50":.2}}])
         self.assertEqual(merged[0]["tokens_per_second"], 20)
 
+    def test_embedded_substrings_are_not_quant_tags(self):
+        self.assertEqual(infer_quant("iq2_xxs.gguf"), "unknown")
+        self.assertEqual(infer_quant("myf16model-Q5_K_M.gguf"), "q5_k_m")
+        self.assertEqual(infer_quant("model_BF16.gguf"), "bf16")
+
 if __name__ == "__main__":
     unittest.main()
