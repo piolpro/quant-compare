@@ -12,7 +12,7 @@ QUANT_BITS = {
 
 def infer_quant(path):
     name = os.path.basename(path).lower()
-    match = re.search(r"(q[2-8](?:_[01]|_k_[sml]|_k)?|f16|bf16|f32)", name)
+    match = re.search(r"(?<![a-z0-9])(q[2-8](?:_[01]|_k_[sml]|_k)?|bf16|f16|f32)(?![a-z0-9])", name)
     return match.group(1) if match else "unknown"
 
 
